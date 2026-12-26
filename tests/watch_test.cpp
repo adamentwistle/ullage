@@ -16,7 +16,7 @@ struct Watched : testing::Test {
     fs::path dir; int shell = 0, tty = -1; std::unique_ptr<Watcher> w;
     void SetUp() override { char t[] = "/tmp/ullage-test.XXXXXX"; dir = mkdtemp(t); Watching how; how.root = getpid(), how.patience = 1.5, how.stillAfter = 2.5; w = std::make_unique<Watcher>(how); }
     void TearDown() override { if (shell) kill(-shell, SIGKILL), kill(shell, SIGKILL), waitpid(shell, nullptr, 0); if (tty >= 0) close(tty); fs::remove_all(dir); }
-    void file(const char *name, size_t megabytes) { std::ofstream f(dir / name, std::ios::binary); const std::string mb(1 << 20, 'x'); for (size_t i = 0; i < megabytes; ++i) f << mb; }
+    void file(const char *name, size_t megabytes) { std::ofstream f(dir / name, std::ios::binary); const std::string mb(1 << 20, 'x'); for (size_t i = 0; i < megabytes; ++i) f << mb; f.close(); ASSERT_TRUE(f) << "could not write the test file: is /tmp full?"; }
     void run(const std::string &c) { shell = forkpty(&tty, nullptr, nullptr, nullptr); if (!shell) { if (chdir(dir.c_str())) _exit(2); execlp("bash", "bash", "--norc", "--noprofile", "-c", ("set -m; " + c).c_str(), nullptr); _exit(1); } }
     // Watches until the job ends or time is up. Returns everything said about it.
     std::vector<Job> follow(double most) { std::vector<Job> all; const double t0 = now(); while (now() - t0 < most) { bool over = false; for (Job &j : w->look(now())) all.push_back(j), over |= j.state >= State::Full; if (over) break; std::this_thread::sleep_for(std::chrono::milliseconds(120)); } return all; }

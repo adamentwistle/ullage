@@ -20,7 +20,7 @@
 <p align="center">
   <img src="assets/readme/fill.gif" width="100%" alt="In a terminal, someone types gzip holiday.mov. Above it, a glass appears in front of the word holiday.mov. Water pours in, a little at a time, and bends the letters behind it. The words under the glass go from About 2 minutes left to Finished, and the last of the water brings it to the top.">
 </p>
-<p align="center"><b><a href="https://github.com/adamentwistle/ullage/blob/main/assets/readme/ullage.mp4">▶ Hear it: 29 seconds, with sound</a></b></p>
+<p align="center"><b>A picture can't play sound. <a href="https://github.com/adamentwistle/ullage/raw/main/assets/readme/ullage.mp4">Get the 29-second video to hear it</a></b> (2 MB)</p>
 <p align="center"><sub>A real 720 MB file and a real <code>gzip</code>, at real speed. The job took a minute and a half, so the waits between pours are cut out. A script did the typing.</sub></p>
 
 ## You keep going back to look
