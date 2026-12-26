@@ -1,0 +1,19 @@
+gzip, large|full|gzip -c -1 big.bin > o.gz
+cancelled early|short|timeout 10 xz -T1 -1 -c mid.bin > o.xz
+cancelled late|short|timeout 26 xz -T1 -0 -c mid.bin > o.xz
+video cancelled|short|timeout 12 ffmpeg -v error -nostdin -y -i film.mkv -c:v libx264 -preset veryslow o.mp4
+mp4 video, index at the end|full|ffmpeg -v error -nostdin -y -i film.mp4 -c:v libx264 -preset slow o2.mp4
+two files, program unknown|over|python3 -c "import time;[ [time.sleep(.1) for b in iter(lambda:f.read(10000000),b'')] for f in [open('mid.bin','rb'),open('big.bin','rb')]]"
+gzip two files|full|cat mid.bin film.mkv | gzip -c -1 > o.gz
+checksum of three|full|nice sha512sum big.bin mid.bin o.dd big.bin big.bin big.bin big.bin big.bin
+jumps about|over|python3 -c "import time,random;f=open('mid.bin','rb');[ (f.seek(random.randrange(490000000)),f.read(5000000),time.sleep(.1)) for _ in range(140)]"
+stops for good, then cancelled|short|timeout 26 python3 -c "import time;f=open('mid.bin','rb');[ time.sleep(99 if i==60 else .12) for i,b in enumerate(iter(lambda:f.read(5000000),b''))]"
+slow copy to memory|full|dd if=mid.bin of=/dev/shm/ullage-test-dd bs=20k iflag=direct oflag=nocache status=none
+script of three steps|over|bash -c "gzip -c -1 mid.bin > o.gz; xz -T4 -0 -c mid.bin > o.xz"
+file still growing|over|python3 -c "import time;w=open('grow','wb');r=open('grow','rb');[ (w.write(b'x'*3000000),w.flush(),r.read(1500000),time.sleep(.1)) for _ in range(140)]"
+six at once: gzip|full|gzip -c -6 mid.bin > o1.gz
++six at once: xz|full|xz -T2 -0 -c mid.bin > o2.xz
++six at once: video|full|ffmpeg -v error -nostdin -y -i film.mkv -c:v libx264 -preset medium o3.mp4
++six at once: tar|full|tar czf o4.tgz many
++six at once: cancelled|short|timeout 13 xz -T1 -3 -c mid.bin > o5.xz
++six at once: unknown|over|python3 -c "import time;t=time.time();[0 for _ in iter(lambda:time.time()-t<20,False)]"

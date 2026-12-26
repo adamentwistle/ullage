@@ -1,0 +1,19 @@
+gzip one file|full|gzip -c -1 mid.bin > o.gz
+sleep only|none|sleep 12
+xz in a pipe|full|cat mid.bin | xz -T2 -0 -c | cat > o.xz
+tar.gz of a folder|full|tar czf o.tgz many
+tar piped to zstd|full|tar cf - many | zstd -q -10 -T1 -f -o o.tzst
+video render|full|ffmpeg -v error -nostdin -y -i film.mkv -c:v libx264 -preset slow o.mp4
+part of a video|over|ffmpeg -v error -nostdin -y -i film.mkv -t 30 -c:v libx264 -preset veryslow o.mp4
+sort a large file|over|base64 mid.bin | head -c 400000000 > t.txt; sort --parallel=1 -S 50M -T . t.txt > t2.txt
+slow disk write|full|dd if=mid.bin of=o.dd bs=64k oflag=dsync status=none
+python once through|full|python3 -c "import hashlib,time;f=open('mid.bin','rb');[ (hashlib.sha512(b),time.sleep(.12)) for b in iter(lambda:f.read(5000000),b'')]"
+python three times through|over|python3 -c "import hashlib;[ [hashlib.sha512(b) for b in iter(lambda f=open('mid.bin','rb'):f.read(500000),b'')] for _ in range(16)]"
+cancelled gzip|short|timeout 11 xz -T1 -1 -c mid.bin > o.xz
+copy many files|full|cp -r many /dev/shm/ullage-test-copy; true
+zip a folder|full|zip -q -r o1.zip many
+stalled then on|full|python3 -c "import time;f=open('mid.bin','rb');[ time.sleep(14 if i==40 else .15) for i,b in enumerate(iter(lambda:f.read(5000000),b''))]"
+busy, no input|over|python3 -c "import time;t=time.time();[0 for _ in iter(lambda:time.time()-t<14,False)]"
+gzip A|full|gzip -c -6 mid.bin > oa.gz
++render B|full|ffmpeg -v error -nostdin -y -i film.mkv -c:v libx264 -preset medium ob.mp4
++tar C|full|tar czf oc.tgz many

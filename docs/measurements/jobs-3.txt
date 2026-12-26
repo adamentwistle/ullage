@@ -1,0 +1,6 @@
+two files, program unknown|over|python3 -c "import time;[ [time.sleep(.1) for b in iter(lambda:f.read(10000000),b'')] for f in [open('mid.bin','rb'),open('big.bin','rb')]]"
+two files one after another, program unknown|over|python3 -c "import time;[ [time.sleep(.1) for b in iter(lambda:f.read(6000000),b'')] for f in (open(n,'rb') for n in ['mid.bin','big.bin'])]"
+gzip two files|full|cat mid.bin film.mkv | gzip -c -1 > o3.gz
+checksum of different files|full|nice sha512sum film.mkv big.bin mid.bin big.bin.copy
+checksum of the same file again and again|full|nice sha512sum big.bin mid.bin big.bin big.bin big.bin big.bin
+same file twice into gzip|full|cat mid.bin mid.bin | gzip -1 -c > o4.gz

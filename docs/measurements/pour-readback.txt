@@ -1,0 +1,11 @@
+  level 0.03  strongest pitch   524 Hz  read back as 0.02
+  level 0.13  strongest pitch   584 Hz  read back as 0.13
+  level 0.22  strongest pitch  1948 Hz  read back as 0.84
+  level 0.32  strongest pitch   715 Hz  read back as 0.32
+  level 0.42  strongest pitch   815 Hz  read back as 0.42
+  level 0.51  strongest pitch   930 Hz  read back as 0.51
+  level 0.61  strongest pitch  1125 Hz  read back as 0.62
+  level 0.70  strongest pitch  1298 Hz  read back as 0.69
+  level 0.80  strongest pitch  1708 Hz  read back as 0.80
+  level 0.90  strongest pitch  2302 Hz  read back as 0.89
+read back from the sound alone: 4.2 points off on average, 64.7 at worst

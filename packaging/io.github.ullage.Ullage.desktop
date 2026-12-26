@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Ullage
+GenericName=Job progress by ear
+Comment=Hear a long command fill like a glass of water
+Exec=ullage
+Icon=io.github.ullage.Ullage
+Terminal=false
+Categories=Utility;
+Keywords=progress;terminal;sound;job;command;
+StartupNotify=true
